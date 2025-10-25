@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение автомобилей Volkswagen</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #1a237e;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            border-bottom: 3px solid #1a237e;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            border-left: 5px solid #1a237e;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+        
+        h3 {
+            color: #b71c1c;
+            margin-top: 25px;
+        }
+        
+        nav {
+            background-color: #1a237e;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 25px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #ffcc00;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #1a237e;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        section {
+            margin: 40px 0;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+        
+        figure {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        
+        figcaption {
+            font-style: italic;
+            margin-top: 10px;
+            color: #666;
+        }
+        
+        aside {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #1a237e;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        details {
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        summary {
+            padding: 15px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        summary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        details > div {
+            padding: 15px;
+            background-color: white;
+        }
+        
+        blockquote {
+            background-color: #f9f9f9;
+            border-left: 5px solid #b71c1c;
+            margin: 20px 0;
+            padding: 15px 20px;
+            font-style: italic;
+        }
+        
+        progress {
+            width: 100%;
+            height: 25px;
+            margin: 10px 0;
+        }
+        
+        .car-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .car-card {
+            flex: 1;
+            min-width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            background-color: white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        
+        .mini-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .mini-table div {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        
+        .mini-table div:nth-child(odd) {
+            background-color: #f5f5f5;
+            font-weight: bold;
+        }
+        
+        .price-tag {
+            background-color: #b71c1c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .stars {
+            color: #ffcc00;
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+            
+            .car-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Сравнительный анализ автомобилей Volkswagen</h1>
+            <p>В этом обзоре мы сравним три популярные модели Volkswagen: <strong>Golf</strong>, <strong>Passat</strong> и <strong>Tiguan</strong> по различным техническим характеристикам и параметрам.</p>
+            <p>Ниже представлено навигационное меню для быстрого перехода к интересующим вас разделам обзора.</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#golf">Volkswagen Golf</a></li>
+                <li><a href="#passat">Volkswagen Passat</a></li>
+                <li><a href="#tiguan">Volkswagen Tiguan</a></li>
+                <li><a href="#comparison">Сравнительная таблица</a></li>
+                <li><a href="#conclusion">Выводы</a></li>
+            </ul>
+        </nav>
+        
+        <section id="golf">
+            <h2>Volkswagen Golf</h2>
+            
+            <figure>
+                <img src="https://i.ytimg.com/vi/exrDnjRFV5k/maxresdefault.jpg" alt="Volkswagen Golf">
+                <figcaption>Volkswagen Golf - компактный хэтчбек с богатой историей</figcaption>
+            </figure>
+            
+            <p>Volkswagen Golf — один из самых успешных автомобилей в истории, сочетающий в себе практичность, качество и современные технологии.</p>
+            
+            <aside>
+                <h3>Интересный факт</h3>
+                <p>Golf является самым продаваемым автомобилем Volkswagen и лидером продаж в Европе. С 1974 года было продано более 35 миллионов единиц.</p>
+            </aside>
+            
+            <div class="car-container">
+                <div class="car-card">
+                    <h3>Основные характеристики</h3>
+                    <div class="mini-table">
+                        <div>Тип двигателя</div>
+                        <div>Бензиновый, 1.5 л TSI</div>
+                        <div>Мощность</div>
+                        <div>150 л.с.</div>
+                        <div>Коробка передач</div>
+                        <div>7-ступенчатая DSG</div>
+                        <div>Привод</div>
+                        <div>Передний</div>
+                    </div>
+                    <span class="price-tag">От 3878 BYN (информация взята с сайта <a href="https://atlantm.by/cars/volkswagen/golf" target="_blank" title="Сайт"> atlantm.by) </a></span>
+                </div>
+                
+                <div class="car-card">
+                    <h3>Динамика</h3>
+                    <div class="mini-table">
+                        <div>Разгон 0-100 км/ч</div>
+                        <div>8.5 сек</div>
+                        <div>Макс. скорость</div>
+                        <div>220 км/ч</div>
+                        <div>Расход топлива</div>
+                        <div>5.8 л/100 км</div>
+                    </div>
+                </div>
+            </div>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div>
+                    <p>Volkswagen Golf оснащен передовыми системами безопасности:</p>
+                    <ul>
+                        <li>ABS, ESP, ASR</li>
+                        <li>7 подушек безопасности</li>
+                        <li>Система мониторинга слепых зон</li>
+                        <li>Ассистент движения по полосе</li>
+                        <li>Ассистент экстренного торможения Front Assist</li>
+                        <li>Система распознавания усталости водителя</li>
+                    </ul>
+                </div>
+            </details>
+            
+            <div class="rating">
+                <div class="stars">★★★★★</div>
+                <div>Рейтинг безопасности Euro NCAP на 2022 год: 5 звезд</div>
+            </div>
+            <progress value="100" max="100"></progress>
+            
+            <blockquote>
+                "Volkswagen Golf - это эталон в своем классе. Отличная управляемость, качественная сборка и экономичный двигатель делают его идеальным выбором для города."
+                <cite>- Автообозреватель Михаил Петров</cite>
+            </blockquote>
+            
+            <p>Гарантийный срок: <time datetime="P3Y">3 года</time> или <time datetime="100000KM">100 000 км</time>.</p>
+        </section>
+        
+        <section id="passat">
+            <h2>Volkswagen Passat</h2>
+            
+            <figure>
+                <img src="https://avcdn.av.by/cargeneration/0000/0025/2011.jpeg" alt="Volkswagen Passat">
+                <figcaption>Volkswagen Passat - бизнес-седан с элегантным дизайном</figcaption>
+            </figure>
+            
+            <p>Volkswagen Passat — представительский седан, предлагающий просторный салон, высокий уровень комфорта и передовые технологии.</p>
+            
+            <aside>
+                <h3>Интересный факт</h3>
+                <p>Passat стал первым автомобилем Volkswagen, получившим систему полного привода 4MOTION. Модель производится с 1973 года и за это время претерпела 8 поколений. Название Пассат произошло от одноимённого ветра.</p>
+            </aside>
+            
+            <div class="car-container">
+                <div class="car-card">
+                    <h3>Основные характеристики</h3>
+                    <div class="mini-table">
+                        <div>Тип двигателя</div>
+                        <div>Дизельный, 2.0 л TDI</div>
+                        <div>Мощность</div>
+                        <div>190 л.с.</div>
+                        <div>Коробка передач</div>
+                        <div>7-ступенчатая DSG</div>
+                        <div>Привод</div>
+                        <div>Передний</div>
+                    </div>
+                    <span class="price-tag">От 11933 BYN (информация взята с сайта <a href="https://atlantm.by/cars/volkswagen/passat" target="_blank" title="Сайт"> atlantm.by) </a></span>
+                </div>
+                
+                <div class="car-card">
+                    <h3>Динамика</h3>
+                    <div class="mini-table">
+                        <div>Разгон 0-100 км/ч</div>
+                        <div>7.8 сек</div>
+                        <div>Макс. скорость</div>
+                        <div>240 км/ч</div>
+                        <div>Расход топлива</div>
+                        <div>4.5 л/100 км</div>
+                    </div>
+                </div>
+            </div>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div>
+                    <p>Volkswagen Passat оснащен комплексом систем безопасности:</p>
+                    <ul>
+                        <li>ABS, ESP, ASR, EDS</li>
+                        <li>9 подушек безопасности</li>
+                        <li>Адаптивный круиз-контроль</li>
+                        <li>Система ночного видения</li>
+                        <li>Ассистент парковки с камерой 360°</li>
+                        <li>Система экстренного торможения</li>
+                    </ul>
+                </div>
+            </details>
+            
+            <div class="rating">
+                <div class="stars">★★★★★</div>
+                <div>Рейтинг безопасности Euro NCAP на 2024 год: 5 звезд</div>
+            </div>
+            <progress value="100" max="100"></progress>
+            
+            <blockquote>
+                "Passat - это автомобиль для тех, кто ценит комфорт и качество. Просторный салон, тихая работа двигателя и отличная шумоизоляция делают поездки настоящим удовольствием."
+                <cite>- Эксперт по автомобилям Алексей Смирнов</cite>
+            </blockquote>
+            
+            <p>Гарантийный срок: <time datetime="P3Y">3 года</time> или <time datetime="100000KM">100 000 км</time>.</p>
+        </section>
+        
+        <section id="tiguan">
+            <h2>Volkswagen Tiguan</h2>
+            
+            <figure>
+                <img src="https://images.prismic.io/carwow/aCx9aSdWJ-7kSWE-_VolkswagenTiguan2025exteriorfrontviewdrivinghero.jpg?auto=format&cs=tinysrgb&fit=max&q=60" alt="Volkswagen Tiguan">
+                <figcaption>Volkswagen Tiguan - компактный кроссовер для города и путешествий</figcaption>
+            </figure>
+            
+            <p>Volkswagen Tiguan — популярный кроссовер, сочетающий в себе преимущества SUV с маневренностью и экономичностью городского автомобиля.</p>
+            
+            <aside>
+                <h3>Интересный факт</h3>
+                <p>Tiguan стал первым компактным SUV от Volkswagen. Название модели образовано от слов "Tiger" (тигр) и "Iguana" (игуана), что символизирует сочетание мощи и маневренности.</p>
+            </aside>
+            
+            <div class="car-container">
+                <div class="car-card">
+                    <h3>Основные характеристики</h3>
+                    <div class="mini-table">
+                        <div>Тип двигателя</div>
+                        <div>Бензиновый, 2.0 л TSI</div>
+                        <div>Мощность</div>
+                        <div>220 л.с.</div>
+                        <div>Коробка передач</div>
+                        <div>7-ступенчатая DSG</div>
+                        <div>Привод</div>
+                        <div>Полный (4MOTION)</div>
+                    </div>
+                    <span class="price-tag">От 56681 BYN (информация взята с сайта <a href="https://atlantm.by/cars/volkswagen/tiguan" target="_blank" title="Сайт"> atlantm.by) </a></span>
+                </div>
+                
+                <div class="car-card">
+                    <h3>Динамика</h3>
+                    <div class="mini-table">
+                        <div>Разгон 0-100 км/ч</div>
+                        <div>7.2 сек</div>
+                        <div>Макс. скорость</div>
+                        <div>220 км/ч</div>
+                        <div>Расход топлива</div>
+                        <div>7.5 л/100 км</div>
+                    </div>
+                </div>
+            </div>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div>
+                    <p>Volkswagen Tiguan оснащен передовыми системами безопасности:</p>
+                    <ul>
+                        <li>ABS, ESP, ASR, EDS, HHC</li>
+                        <li>8 подушек безопасности</li>
+                        <li>Система контроля давления в шинах</li>
+                        <li>Ассистент движения по бездорожью</li>
+                        <li>Система предотвращения столкновений</li>
+                        <li>Ассистент парковки с функцией выезда из парковочного места</li>
+                    </ul>
+                </div>
+            </details>
+            
+            <div class="rating">
+                <div class="stars">★★★★★</div>
+                <div>Рейтинг безопасности Euro NCAP на 2016 год: 5 звезд</div>
+            </div>
+            <progress value="100" max="100"></progress>
+            
+            <blockquote>
+                "Tiguan - идеальный выбор для семьи. Просторный салон, высокий клиренс и полный привод позволяют комфортно передвигаться как по городу, так и за его пределами."
+                <cite>- Автомобильный блогер Ольга Иванова</cite>
+            </blockquote>
+            
+            <p>Гарантийный срок: <time datetime="P3Y">3 года</time> или <time datetime="100000KM">100 000 км</time>.</p>
+        </section>
+        
+        <section id="comparison">
+            <h2>Сравнительная таблица характеристик</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>Volkswagen Golf</th>
+                        <th>Volkswagen Passat</th>
+                        <th>Volkswagen Tiguan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Тип двигателя</strong></td>
+                        <td>Бензиновый, 1.5 л TSI</td>
+                        <td>Дизельный, 2.0 л TDI</td>
+                        <td>Бензиновый, 2.0 л TSI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Расход топлива</strong></td>
+                        <td>5.8 л/100 км</td>
+                        <td>4.5 л/100 км</td>
+                        <td>7.5 л/100 км</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Тип коробки передач</strong></td>
+                        <td>Роботизированная (DSG)</td>
+                        <td>Роботизированная (DSG)</td>
+                        <td>Роботизированная (DSG)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Количество передач</strong></td>
+                        <td>7</td>
+                        <td>7</td>
+                        <td>7</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Габариты (Д×Ш×В)</strong></td>
+                        <td>4284 × 1789 × 1456 мм</td>
+                        <td>4767 × 1832 × 1456 мм</td>
+                        <td>4506 × 1841 × 1680 мм</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Объем багажника</strong></td>
+                        <td>380 л</td>
+                        <td>586 л</td>
+                        <td>615 л</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Системы активной безопасности</strong></td>
+                        <td>ABS, ESP, ASR</td>
+                        <td>ABS, ESP, ASR, EDS</td>
+                        <td>ABS, ESP, ASR, EDS, HHC</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Системы пассивной безопасности</strong></td>
+                        <td>7 подушек безопасности</td>
+                        <td>9 подушек безопасности</td>
+                        <td>8 подушек безопасности</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Рейтинг краш-тестов Euro NCAP</strong></td>
+                        <td>5 звезд</td>
+                        <td>5 звезд</td>
+                        <td>5 звезд</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Разгон до 100 км/ч</strong></td>
+                        <td>8.5 сек</td>
+                        <td>7.8 сек</td>
+                        <td>7.2 сек</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Максимальная скорость</strong></td>
+                        <td>220 км/ч</td>
+                        <td>240 км/ч</td>
+                        <td>220 км/ч</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Начальная цена модели</strong></td>
+                        <td>3878 BYN</td>
+                        <td>11933 BYN</td>
+                        <td>56681 BYN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Наличие Wi-Fi и Bluetooth</strong></td>
+                        <td>Да</td>
+                        <td>Да</td>
+                        <td>Да</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Тормозная система</strong></td>
+                        <td>Дисковая (вентилируемая спереди)</td>
+                        <td>Дисковая (вентилируемая спереди)</td>
+                        <td>Дисковая (вентилируемая спереди)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Системы предотвращения столкновений</strong></td>
+                        <td>Да</td>
+                        <td>Да</td>
+                        <td>Да</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Гарантийный срок</strong></td>
+                        <td>3 года / 100 000 км</td>
+                        <td>3 года / 100 000 км</td>
+                        <td>3 года / 100 000 км</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="conclusion">
+            <h2>Выводы</h2>
+            <p>Каждая из рассмотренных моделей Volkswagen имеет свои преимущества:</p>
+            <ul>
+                <li><strong>Volkswagen Golf</strong> - оптимальный выбор для городской эксплуатации благодаря компактным размерам, экономичности и маневренности.</li>
+                <li><strong>Volkswagen Passat</strong> - идеален для деловых поездок и длительных путешествий, предлагая максимальный комфорт и просторный салон.</li>
+                <li><strong>Volkswagen Tiguan</strong> - универсальный кроссовер, сочетающий преимущества SUV с практичностью городского автомобиля.</li>
+            </ul>
+            <p>Все модели демонстрируют высокий уровень безопасности, получив максимальные 5 звезд в рейтинге Euro NCAP, и оснащены современными системами помощи водителю.</p>
+        </section>
+        
+        <footer>
+            <p>© 2025 Сравнительный анализ автомобилей Volkswagen. Все данные приведены для базовых комплектаций и могут изменяться.</p>
+            <p>Информация актуальна на <time datetime="2025-10-23">23 октября 2025 года</time>.</p>
+        </footer>
+    </main>
+</body>
+</html>
